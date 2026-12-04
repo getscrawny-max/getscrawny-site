@@ -1,14 +1,8 @@
 const lessonMap = document.querySelector("[data-lesson-map]");
 const lessonCards = Array.from(document.querySelectorAll("[data-lesson-card]"));
 const lessonSort = document.querySelector("[data-lesson-sort]");
-const lessonSearch = document.querySelector("[data-lesson-search]");
-const lessonSubmit = document.querySelector("[data-lesson-submit]");
-const lessonClear = document.querySelector("[data-lesson-clear]");
-const hashtagFilter = document.querySelector("[data-hashtag-filter]");
-const tagClear = document.querySelector("[data-tag-clear]");
 const lessonCount = document.querySelector("[data-lesson-count]");
-let activeTag = "";
-let submittedTerms = [];
+const lessonTopics = document.querySelector("[data-lesson-topics]");
 
 const plantlyfeShell = document.querySelector("[data-plantlyfe-shell]");
 const plantlyfeFullscreen = document.querySelector("[data-plantlyfe-fullscreen]");
@@ -185,319 +179,52 @@ document.addEventListener("pointerdown", (event) => {
   }
 });
 
-const normalizeTag = (value) => value.trim().toLowerCase().replace(/^#+/, "");
-
-const getLessonTags = (card) =>
-  (card.dataset.tags || "")
-    .split(",")
-    .map(normalizeTag)
-    .filter(Boolean);
-
-const normalizeSearchText = (value) =>
-  String(value || "")
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[’']/g, "")
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-
-const escapeSearchPattern = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-
-const includesSearchTerm = (text, term) => {
-  if (!text || !term) return false;
-  return new RegExp(`(^|\\s)${escapeSearchPattern(term)}(?=\\s|$)`).test(text);
-};
-
-const relevanceAliases = {
-  sport: ["sport", "sports", "football", "soccer", "athlete", "athletes"],
-  sports: ["sport", "sports", "football", "soccer", "athlete", "athletes"],
-  soccer: ["soccer", "football"],
-  football: ["football", "soccer"],
-  athlete: ["athlete", "athletes", "sport", "sports"],
-  athletes: ["athlete", "athletes", "sport", "sports"],
-  camp: ["camp", "camping", "campsite", "tent", "outdoors"],
-  camping: ["camping", "camp", "campsite", "tent", "glamping", "outdoors", "wilderness"],
-  outdoors: ["outdoors", "outdoor", "nature", "wilderness", "environment", "camping"],
-  nature: ["nature", "outdoors", "outdoor", "environment", "wilderness", "ecology"],
-  vacation: ["vacation", "trip", "travel", "resort", "camping", "glamping"],
-  luxury: ["luxury", "glamping", "resort", "amenities", "concierge"],
-  media: ["media", "music", "movies", "books", "streaming", "physical media", "digital media"],
-  ownership: ["ownership", "own", "owns", "purchase", "licensing"],
-  own: ["own", "owns", "ownership", "purchase"],
-  streaming: ["streaming", "subscription", "spotify", "netflix", "access"],
-  digital: ["digital", "electronic", "virtual", "streaming", "download", "cloud"],
-  physical: ["physical", "vinyl", "cassette", "cd", "dvd", "blu ray", "paperback"],
-  copyright: ["copyright", "rights", "licensing", "license"],
-  music: ["music", "album", "vinyl", "cassette", "cd", "spotify"],
-  movie: ["movie", "movies", "film", "films", "cinema", "dvd", "blu ray", "streaming", "netflix"],
-  movies: ["movie", "movies", "film", "films", "cinema", "dvd", "blu ray", "streaming", "netflix"],
-  film: ["film", "films", "movie", "movies", "cinema"],
-  films: ["film", "films", "movie", "movies", "cinema"],
-  cinema: ["cinema", "film", "films", "movie", "movies"],
-  actor: ["actor", "actors", "performer", "performers"],
-  actors: ["actor", "actors", "performer", "performers"],
-  extra: ["extra", "extras", "background actor", "background actors"],
-  extras: ["extra", "extras", "background actor", "background actors"],
-  tv: ["tv", "television"],
-  television: ["television", "tv"],
-  costume: ["costume", "costumes", "wardrobe"],
-  costumes: ["costume", "costumes", "wardrobe"],
-  spy: ["spy", "spies", "spying", "espionage"],
-  spies: ["spy", "spies", "spying", "espionage"],
-  book: ["book", "books", "ebook", "audiobook", "kindle", "paperback"],
-  books: ["book", "books", "ebook", "audiobook", "kindle", "paperback"],
-  ai: ["ai", "artificial intelligence", "anthropic", "claude", "digitization"],
-  preservation: ["preservation", "preserve", "permanence", "library of congress"],
-  technology: ["technology", "digital", "streaming", "cloud", "servers"],
-  city: ["city", "manchester city", "man city"],
-  sd: ["sd", "san diego"],
-  disney: ["disney", "stitch", "lilo"],
-  travel: ["travel", "trip", "places", "restaurants", "san diego", "camping", "glamping"],
-  christmas: ["christmas", "xmas"],
-  xmas: ["xmas", "christmas"],
-  holiday: ["holiday", "holidays", "christmas", "vacation"],
-  holidays: ["holiday", "holidays", "christmas", "vacation"],
-  seuss: ["seuss", "seusss"],
-  suess: ["suess", "seuss", "seusss"],
-  animation: ["animation", "animated", "cartoon", "cartoons"],
-  animated: ["animated", "animation", "cartoon", "cartoons"],
-  cartoon: ["cartoon", "cartoons", "animation", "animated"],
-  cartoons: ["cartoon", "cartoons", "animation", "animated"],
-  adaptation: ["adaptation", "adaptations"],
-  adaptations: ["adaptation", "adaptations"],
-  novel: ["novel", "novels"],
-  novels: ["novel", "novels"],
-  beach: ["beach", "beaches"],
-  beaches: ["beach", "beaches"],
-  restaurant: ["restaurant", "restaurants"],
-  restaurants: ["restaurant", "restaurants"],
-  cafe: ["cafe", "cafes"],
-  cafes: ["cafe", "cafes"],
-  tent: ["tent", "tents"],
-  tents: ["tent", "tents"],
-  campsite: ["campsite", "campsites", "campground", "campgrounds"],
-  campgrounds: ["campground", "campgrounds", "campsite", "campsites"],
-  waterpolo: ["waterpolo", "water polo"],
-  eggbeater: ["eggbeater", "egg beater"],
-  situps: ["situps", "sit ups"],
-  gadget: ["gadget", "gadgets", "contraption", "contraptions"],
-  gadgets: ["gadget", "gadgets", "contraption", "contraptions"],
-  soundtrack: ["soundtrack", "soundtracks", "film music", "theme"],
-  teamwork: ["teamwork", "team", "teammates"],
-};
-
-const expandSearchTerm = (term) => relevanceAliases[term] || [term];
-
-const getLessonSearchParts = (card) => {
-  const tags = getLessonTags(card);
-  return {
-    title: normalizeSearchText(card.dataset.title),
-    keywords: normalizeSearchText(card.dataset.keywords),
-    content: normalizeSearchText(card.dataset.searchText),
-    tags,
-    tagText: normalizeSearchText(tags.join(" ")),
-  };
-};
-
-const getLessonTermScore = (parts, term) => {
-  let termScore = 0;
-
-  const wholeLesson = [parts.title, parts.keywords, parts.tagText].join(" ");
-
-  if (includesSearchTerm(parts.title, term)) termScore += 10;
-  if (parts.tags.some((tag) => normalizeSearchText(tag) === term)) termScore += 8;
-  if (includesSearchTerm(parts.tagText, term)) termScore += 5;
-  if (includesSearchTerm(parts.keywords, term)) termScore += 3;
-  if (includesSearchTerm(parts.content, term)) termScore += 1;
-  if (includesSearchTerm(wholeLesson, term)) termScore += 1;
-
-  return termScore;
-};
-
-const getLessonRelevance = (card, searchGroups) => {
-  if (!searchGroups.length) return 0;
-
-  const parts = getLessonSearchParts(card);
-  let score = 0;
-
-  for (const group of searchGroups) {
-    const groupScore = Math.max(...group.map((term) => getLessonTermScore(parts, term)));
-    if (groupScore <= 0) return 0;
-    score += groupScore;
-  }
-
-  return score;
-};
-
-const formatLessonTag = (tag) => `#${tag}`;
-
-const toggleLibraryTag = (tag) => {
-  activeTag = activeTag === tag ? "" : tag;
-  syncLibrary();
-};
-
-const createLessonTagButton = (tag) => {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.dataset.tag = tag;
-  button.textContent = formatLessonTag(tag);
-  button.addEventListener("click", () => toggleLibraryTag(tag));
-  return button;
-};
-
-const renderLessonCardTags = (card) => {
-  const tagList = card.querySelector(".lesson-tags");
-  if (!tagList) return;
-
-  tagList.textContent = "";
-  getLessonTags(card).forEach((tag) => {
-    tagList.append(createLessonTagButton(tag));
-  });
-};
-
-const readSearchTerms = () => {
-  if (!lessonSearch) return [];
-  const terms = lessonSearch.value
-    .replace(/^\s*#?(\d{1,3})\s*$/, (query, number) => {
-      const lessonNumber = number.padStart(3, "0");
-      return lessonCards.some((card) => includesSearchTerm(normalizeSearchText(card.dataset.keywords), lessonNumber))
-        ? lessonNumber
-        : query;
-    })
-    .replace(/\blesson[\s-]*0*(\d{1,3})\b/gi, (_, number) => `lesson ${number.padStart(3, "0")}`)
-    .replace(/#/g, " #")
-    .split(/[,\s]+/)
-    .map((term) => normalizeSearchText(normalizeTag(term)))
-    .filter((term) => term.length > 1 || term === "q" || term === "m");
-
-  return terms.map((term) => [...new Set(expandSearchTerm(term).map(normalizeSearchText).filter(Boolean))]);
-};
-
-const clearLibraryFilters = ({ resetSort = false } = {}) => {
-  activeTag = "";
-  submittedTerms = [];
-  if (lessonSearch) lessonSearch.value = "";
-  if (resetSort && lessonSort) lessonSort.value = "date-desc";
-  syncLibrary();
-};
-
 const syncLibrary = () => {
   if (!lessonMap || !lessonCards.length) return;
 
-  const searchGroups = submittedTerms;
-  const sortMode = lessonSort ? lessonSort.value : "date-desc";
-  const isFiltered = Boolean(activeTag || searchGroups.length);
-  let visibleCount = 0;
-
-  const cardMatches = (card) => {
-    const tags = getLessonTags(card);
-    const matchesSearch = !searchGroups.length || getLessonRelevance(card, searchGroups) > 0;
-    const matchesTag = !activeTag || tags.includes(activeTag);
-
-    return matchesSearch && matchesTag;
-  };
-
-  const compareCards = (a, b) => {
+  const sortMode = lessonSort?.value || "date-desc";
+  const topic = lessonTopics?.querySelector('[aria-pressed="true"]')?.dataset.lessonTopic || "all";
+  const sortedCards = [...lessonCards].sort((a, b) => {
     if (sortMode === "alpha-asc") {
       return (a.dataset.title || "").localeCompare(b.dataset.title || "");
     }
-
     if (sortMode === "pages-asc") {
       return Number(a.dataset.pages || 0) - Number(b.dataset.pages || 0);
     }
-
     if (sortMode === "pages-desc") {
       return Number(b.dataset.pages || 0) - Number(a.dataset.pages || 0);
     }
-
     if (sortMode === "date-asc") {
       return new Date(a.dataset.added || 0) - new Date(b.dataset.added || 0);
     }
-
     return new Date(b.dataset.added || 0) - new Date(a.dataset.added || 0);
-  };
-
-  const sortedCards = [...lessonCards].sort((a, b) => {
-    if (isFiltered) {
-      const relevanceRank = getLessonRelevance(b, searchGroups) - getLessonRelevance(a, searchGroups);
-      if (relevanceRank !== 0) return relevanceRank;
-
-      const matchRank = Number(cardMatches(b)) - Number(cardMatches(a));
-      if (matchRank !== 0) return matchRank;
-    }
-
-    return compareCards(a, b);
   });
 
+  let count = 0;
   sortedCards.forEach((card) => {
-    const isVisible = cardMatches(card);
-
-    card.hidden = false;
-    card.classList.toggle("is-dimmed", isFiltered && !isVisible);
+    card.hidden = topic !== "all" && card.dataset.topic !== topic;
+    if (!card.hidden) count += 1;
     lessonMap.append(card);
-    if (isVisible) visibleCount += 1;
   });
-
   if (lessonCount) {
-    const totalCount = lessonCards.length;
-    const noun = totalCount === 1 ? "lesson" : "lessons";
-    lessonCount.textContent = isFiltered ? `${visibleCount}/${totalCount} relevant ${noun}` : `${visibleCount}/${totalCount} ${noun} showing`;
+    const label = `${count} ${count === 1 ? "lesson" : "lessons"}`;
+    if (lessonCount.textContent !== label) lessonCount.textContent = label;
   }
-
-  if (hashtagFilter) {
-    hashtagFilter.querySelectorAll("button").forEach((button) => {
-      button.classList.toggle("is-active", button.dataset.tag === activeTag);
-    });
-  }
-
-  lessonCards.forEach((card) => {
-    card.querySelectorAll(".lesson-tags button").forEach((button) => {
-      button.classList.toggle("is-active", button.dataset.tag === activeTag);
-    });
-  });
 };
 
 if (lessonMap && lessonCards.length) {
-  lessonCards.forEach(renderLessonCardTags);
-
-  const tags = [...new Set(lessonCards.flatMap(getLessonTags))].sort();
-
-  if (hashtagFilter) {
-    tags.forEach((tag) => {
-      hashtagFilter.append(createLessonTagButton(tag));
-    });
-  }
-
   lessonSort?.addEventListener("change", syncLibrary);
-  lessonSubmit?.addEventListener("click", () => {
-    activeTag = "";
-    submittedTerms = readSearchTerms();
-    syncLibrary();
-  });
-  lessonSearch?.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
-      event.preventDefault();
-      activeTag = "";
-      submittedTerms = readSearchTerms();
-      syncLibrary();
-    }
-  });
-  lessonSearch?.addEventListener("input", () => {
-    activeTag = "";
-    submittedTerms = readSearchTerms();
-    syncLibrary();
-  });
-  lessonClear?.addEventListener("click", () => {
-    clearLibraryFilters({ resetSort: true });
-  });
-  tagClear?.addEventListener("click", () => clearLibraryFilters());
-  document.addEventListener("click", (event) => {
-    if (event.target instanceof Element && event.target.closest("[data-tag-clear]")) {
-      clearLibraryFilters();
-    }
-  });
-
+  if (lessonTopics) {
+    const buttons = Array.from(lessonTopics.querySelectorAll("[data-lesson-topic]"));
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        if (button.getAttribute("aria-pressed") === "true") return;
+        buttons.forEach((option) => option.setAttribute("aria-pressed", String(option === button)));
+        syncLibrary();
+      });
+    });
+    lessonTopics.hidden = false;
+  }
   syncLibrary();
 }
 
