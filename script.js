@@ -195,6 +195,8 @@ const getLessonTags = (card) =>
 
 const normalizeSearchText = (value) =>
   String(value || "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/[’']/g, "")
     .replace(/[^a-z0-9]+/g, " ")
@@ -252,6 +254,37 @@ const relevanceAliases = {
   sd: ["sd", "san diego"],
   disney: ["disney", "stitch", "lilo"],
   travel: ["travel", "trip", "places", "restaurants", "san diego", "camping", "glamping"],
+  christmas: ["christmas", "xmas"],
+  xmas: ["xmas", "christmas"],
+  holiday: ["holiday", "holidays", "christmas", "vacation"],
+  holidays: ["holiday", "holidays", "christmas", "vacation"],
+  seuss: ["seuss", "seusss"],
+  suess: ["suess", "seuss", "seusss"],
+  animation: ["animation", "animated", "cartoon", "cartoons"],
+  animated: ["animated", "animation", "cartoon", "cartoons"],
+  cartoon: ["cartoon", "cartoons", "animation", "animated"],
+  cartoons: ["cartoon", "cartoons", "animation", "animated"],
+  adaptation: ["adaptation", "adaptations"],
+  adaptations: ["adaptation", "adaptations"],
+  novel: ["novel", "novels"],
+  novels: ["novel", "novels"],
+  beach: ["beach", "beaches"],
+  beaches: ["beach", "beaches"],
+  restaurant: ["restaurant", "restaurants"],
+  restaurants: ["restaurant", "restaurants"],
+  cafe: ["cafe", "cafes"],
+  cafes: ["cafe", "cafes"],
+  tent: ["tent", "tents"],
+  tents: ["tent", "tents"],
+  campsite: ["campsite", "campsites", "campground", "campgrounds"],
+  campgrounds: ["campground", "campgrounds", "campsite", "campsites"],
+  waterpolo: ["waterpolo", "water polo"],
+  eggbeater: ["eggbeater", "egg beater"],
+  situps: ["situps", "sit ups"],
+  gadget: ["gadget", "gadgets", "contraption", "contraptions"],
+  gadgets: ["gadget", "gadgets", "contraption", "contraptions"],
+  soundtrack: ["soundtrack", "soundtracks", "film music", "theme"],
+  teamwork: ["teamwork", "team", "teammates"],
 };
 
 const expandSearchTerm = (term) => relevanceAliases[term] || [term];
