@@ -8,8 +8,8 @@
       name="description"
       content="Free educational lessons and read-along videos from Scrawny's Library, separate from Get Scrawny's adaptive personal-training services."
     >
-    <link rel="preload" href="styles.css?v=library-topics-1" as="style">
-    <link rel="stylesheet" href="styles.css?v=library-topics-1">
+    <link rel="preload" href="styles.css?v=library-card-alignment-1" as="style">
+    <link rel="stylesheet" href="styles.css?v=library-card-alignment-1">
   </head>
   <body>
     <header class="site-header" data-header>
@@ -31,15 +31,37 @@
       </section>
 
       <section class="lesson-web" aria-label="Library resources">
+        <section class="library-youtube" aria-labelledby="library-youtube-title">
+          <div class="library-youtube-copy">
+            <h2 id="library-youtube-title">Want to follow along with me?</h2>
+            <p>Free read-along lesson videos</p>
+            <a class="library-youtube-link" href="https://www.youtube.com/@GetScrawny" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z" fill="currentColor"/></svg>
+              Explore on YouTube
+            </a>
+          </div>
+          <div class="library-youtube-feature">
+            <p>Latest upload</p>
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/videoseries?list=UU_xPLS2PUNYa8Z1Cta3Fcmw&amp;playsinline=1"
+              title="Latest upload from Scrawny Johnny on YouTube"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="encrypted-media; picture-in-picture; fullscreen"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </section>
+
         <div class="section-heading">
           <p>
-            Scrawny's Library is my collection of free educational lessons and read-along videos. I began writing lessons during my years as a spelling provider, and I continue sharing them as a thank-you to the individuals and families I've worked with—including athletes I now coach through Get Scrawny.
+            Scrawny’s Library is my collection of free educational lessons and read-along videos. I began writing lessons during my years as a spelling provider and continue sharing them as a thank-you to the individuals and families I’ve worked with—including athletes I now coach through Get Scrawny.
           </p>
           <p>
-            Each lesson is carefully written around engaging subjects, thoughtful questions, and the presumption of competence. Click the little red video button beneath a lesson for a read-along version by yours truly. :)
+            Each lesson is carefully written around engaging subjects, thoughtful questions, and the presumption of competence. All lessons are available as printable PDFs and narrated read-along videos, so you can choose whichever format works best for you.
           </p>
           <p>
-            The lessons follow a question-and-answer format familiar to families and practitioners who use the Spellers Method/S2C. These materials are offered as free educational resources, separate from Get Scrawny's adaptive personal-training services.
+            The lessons follow a question-and-answer format familiar to families and practitioners who use the Spellers Method/S2C. These materials are offered as free educational resources, separate from Get Scrawny’s adaptive personal-training services.
           </p>
           <p>
             <strong>Get Scrawny does not provide spelling instruction, communication therapy, or S2C sessions. Our paid coaching focuses exclusively on adaptive fitness, physical exercise, and intentional movement.</strong>
@@ -121,12 +143,20 @@
               <span>#balance</span>
             </div>
             <div class="lesson-actions" aria-label="Lesson links">
-              <a class="lesson-pdf-link" href="assets/lessons/Lesson%20009%20How%20The%20Grinch%20Stole%20Christmas.pdf?v=20261203-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>Open PDF</span></a>
-              <a class="youtube-lesson-link" href="https://youtu.be/UTPJpKxKHbI" target="_blank" rel="noopener" aria-label="Watch How the Grinch Stole Christmas read-along on YouTube">
-                <svg class="lesson-video-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor"/><path d="m10 8 6 4-6 4z" fill="white"/></svg>
-                <span class="youtube-lesson-caption">Watch video</span>
+              <a class="lesson-pdf-link" href="assets/lessons/Lesson%20009%20How%20The%20Grinch%20Stole%20Christmas.pdf?v=20261203-2" aria-label="Open PDF for How the Grinch Stole Christmas">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+                <span>Open PDF</span>
+                <span class="lesson-action-detail">Read or print</span>
               </a>
-              <button class="lesson-download-link is-pending" type="button" aria-label="Download unavailable" title="Download coming soon" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></button>
+              <a class="youtube-lesson-link" href="https://youtu.be/UTPJpKxKHbI" target="_blank" rel="noopener" aria-label="Watch read-along for How the Grinch Stole Christmas on YouTube">
+                <svg class="lesson-video-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor"/><path d="m10 8 6 4-6 4z" fill="white"/></svg>
+                <span>Watch read-along</span>
+                <span class="lesson-action-detail">Follow along with Johnny</span>
+              </a>
+              <a class="lesson-download-link" href="assets/lessons/Lesson%20009%20How%20The%20Grinch%20Stole%20Christmas.pdf?v=20261203-2" download aria-label="Download PDF for How the Grinch Stole Christmas">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+                <span>Download PDF</span>
+              </a>
             </div>
           </article>
 
@@ -158,12 +188,20 @@
               <span>#motor-planning</span>
             </div>
             <div class="lesson-actions" aria-label="Lesson links">
-              <a class="lesson-pdf-link" href="assets/lessons/Lesson%20008%20Background%20Extras%20in%20Film.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>Open PDF</span></a>
-              <a class="youtube-lesson-link" href="https://youtu.be/HQRkaK9Pxgo" target="_blank" rel="noopener" aria-label="Watch Background Extras in Film read-along on YouTube">
-                <svg class="lesson-video-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor"/><path d="m10 8 6 4-6 4z" fill="white"/></svg>
-                <span class="youtube-lesson-caption">Watch video</span>
+              <a class="lesson-pdf-link" href="assets/lessons/Lesson%20008%20Background%20Extras%20in%20Film.pdf" aria-label="Open PDF for Background Extras in Film">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+                <span>Open PDF</span>
+                <span class="lesson-action-detail">Read or print</span>
               </a>
-              <button class="lesson-download-link is-pending" type="button" aria-label="Download unavailable" title="Download coming soon" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></button>
+              <a class="youtube-lesson-link" href="https://youtu.be/HQRkaK9Pxgo" target="_blank" rel="noopener" aria-label="Watch read-along for Background Extras in Film on YouTube">
+                <svg class="lesson-video-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor"/><path d="m10 8 6 4-6 4z" fill="white"/></svg>
+                <span>Watch read-along</span>
+                <span class="lesson-action-detail">Follow along with Johnny</span>
+              </a>
+              <a class="lesson-download-link" href="assets/lessons/Lesson%20008%20Background%20Extras%20in%20Film.pdf" download aria-label="Download PDF for Background Extras in Film">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+                <span>Download PDF</span>
+              </a>
             </div>
           </article>
 
@@ -192,12 +230,20 @@
               <span>#motor-planning</span>
             </div>
             <div class="lesson-actions" aria-label="Lesson links">
-              <a class="lesson-pdf-link" href="assets/lessons/Lesson%20007%20James%20Bond.pdf?v=20261117"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>Open PDF</span></a>
-              <a class="youtube-lesson-link" href="https://youtu.be/kOQDQCnyrPU" target="_blank" rel="noopener" aria-label="Watch James Bond read-along on YouTube">
-                <svg class="lesson-video-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor"/><path d="m10 8 6 4-6 4z" fill="white"/></svg>
-                <span class="youtube-lesson-caption">Watch video</span>
+              <a class="lesson-pdf-link" href="assets/lessons/Lesson%20007%20James%20Bond.pdf?v=20261117" aria-label="Open PDF for James Bond">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+                <span>Open PDF</span>
+                <span class="lesson-action-detail">Read or print</span>
               </a>
-              <button class="lesson-download-link is-pending" type="button" aria-label="Download unavailable" title="Download coming soon" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></button>
+              <a class="youtube-lesson-link" href="https://youtu.be/kOQDQCnyrPU" target="_blank" rel="noopener" aria-label="Watch read-along for James Bond on YouTube">
+                <svg class="lesson-video-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor"/><path d="m10 8 6 4-6 4z" fill="white"/></svg>
+                <span>Watch read-along</span>
+                <span class="lesson-action-detail">Follow along with Johnny</span>
+              </a>
+              <a class="lesson-download-link" href="assets/lessons/Lesson%20007%20James%20Bond.pdf?v=20261117" download aria-label="Download PDF for James Bond">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+                <span>Download PDF</span>
+              </a>
             </div>
           </article>
 
@@ -228,12 +274,20 @@
               <span>#sequencing</span>
             </div>
             <div class="lesson-actions" aria-label="Lesson links">
-              <a class="lesson-pdf-link" href="assets/lessons/Lesson%20006%20Media%20Who%20Owns%20It%3F.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>Open PDF</span></a>
-              <a class="youtube-lesson-link" href="https://youtu.be/Sqp_DPuScyA" target="_blank" rel="noopener" aria-label="Watch Media, Who Owns It? read-along on YouTube">
-                <svg class="lesson-video-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor"/><path d="m10 8 6 4-6 4z" fill="white"/></svg>
-                <span class="youtube-lesson-caption">Watch video</span>
+              <a class="lesson-pdf-link" href="assets/lessons/Lesson%20006%20Media%20Who%20Owns%20It%3F.pdf" aria-label="Open PDF for Media, Who Owns It?">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+                <span>Open PDF</span>
+                <span class="lesson-action-detail">Read or print</span>
               </a>
-              <button class="lesson-download-link is-pending" type="button" aria-label="Download unavailable" title="Download coming soon" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></button>
+              <a class="youtube-lesson-link" href="https://youtu.be/Sqp_DPuScyA" target="_blank" rel="noopener" aria-label="Watch read-along for Media, Who Owns It? on YouTube">
+                <svg class="lesson-video-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor"/><path d="m10 8 6 4-6 4z" fill="white"/></svg>
+                <span>Watch read-along</span>
+                <span class="lesson-action-detail">Follow along with Johnny</span>
+              </a>
+              <a class="lesson-download-link" href="assets/lessons/Lesson%20006%20Media%20Who%20Owns%20It%3F.pdf" download aria-label="Download PDF for Media, Who Owns It?">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+                <span>Download PDF</span>
+              </a>
             </div>
           </article>
 
@@ -263,12 +317,20 @@
               <span>#balance</span>
             </div>
             <div class="lesson-actions" aria-label="Lesson links">
-              <a class="lesson-pdf-link" href="assets/lessons/Lesson%20005%20Levels%20to%20Camping.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>Open PDF</span></a>
-              <a class="youtube-lesson-link" href="https://youtu.be/qCW1s4SlJ8M" target="_blank" rel="noopener" aria-label="Watch Levels to Camping read-along on YouTube">
-                <svg class="lesson-video-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor"/><path d="m10 8 6 4-6 4z" fill="white"/></svg>
-                <span class="youtube-lesson-caption">Watch video</span>
+              <a class="lesson-pdf-link" href="assets/lessons/Lesson%20005%20Levels%20to%20Camping.pdf" aria-label="Open PDF for Levels to Camping">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+                <span>Open PDF</span>
+                <span class="lesson-action-detail">Read or print</span>
               </a>
-              <button class="lesson-download-link is-pending" type="button" aria-label="Download unavailable" title="Download coming soon" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></button>
+              <a class="youtube-lesson-link" href="https://youtu.be/qCW1s4SlJ8M" target="_blank" rel="noopener" aria-label="Watch read-along for Levels to Camping on YouTube">
+                <svg class="lesson-video-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor"/><path d="m10 8 6 4-6 4z" fill="white"/></svg>
+                <span>Watch read-along</span>
+                <span class="lesson-action-detail">Follow along with Johnny</span>
+              </a>
+              <a class="lesson-download-link" href="assets/lessons/Lesson%20005%20Levels%20to%20Camping.pdf" download aria-label="Download PDF for Levels to Camping">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+                <span>Download PDF</span>
+              </a>
             </div>
           </article>
 
@@ -297,12 +359,20 @@
               <span>#motor-activity</span>
             </div>
             <div class="lesson-actions" aria-label="Lesson links">
-              <a class="lesson-pdf-link" href="assets/lessons/Lesson%20004%20Erling%20Haaland.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>Open PDF</span></a>
-              <a class="youtube-lesson-link" href="https://youtu.be/mW4_NadKhds" target="_blank" rel="noopener" aria-label="Watch Erling Haaland read-along on YouTube">
-                <svg class="lesson-video-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor"/><path d="m10 8 6 4-6 4z" fill="white"/></svg>
-                <span class="youtube-lesson-caption">Watch video</span>
+              <a class="lesson-pdf-link" href="assets/lessons/Lesson%20004%20Erling%20Haaland.pdf" aria-label="Open PDF for Erling Haaland">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+                <span>Open PDF</span>
+                <span class="lesson-action-detail">Read or print</span>
               </a>
-              <button class="lesson-download-link is-pending" type="button" aria-label="Download unavailable" title="Download coming soon" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></button>
+              <a class="youtube-lesson-link" href="https://youtu.be/mW4_NadKhds" target="_blank" rel="noopener" aria-label="Watch read-along for Erling Haaland on YouTube">
+                <svg class="lesson-video-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor"/><path d="m10 8 6 4-6 4z" fill="white"/></svg>
+                <span>Watch read-along</span>
+                <span class="lesson-action-detail">Follow along with Johnny</span>
+              </a>
+              <a class="lesson-download-link" href="assets/lessons/Lesson%20004%20Erling%20Haaland.pdf" download aria-label="Download PDF for Erling Haaland">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+                <span>Download PDF</span>
+              </a>
             </div>
           </article>
 
@@ -333,12 +403,20 @@
               <span>#coordination</span>
             </div>
             <div class="lesson-actions" aria-label="Lesson links">
-              <a class="lesson-pdf-link" href="assets/lessons/Lesson%20001%20Water%20Polo.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>Open PDF</span></a>
-              <a class="youtube-lesson-link" href="https://youtu.be/RruCYEb-5Nw" target="_blank" rel="noopener" aria-label="Watch Water Polo read-along on YouTube">
-                <svg class="lesson-video-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor"/><path d="m10 8 6 4-6 4z" fill="white"/></svg>
-                <span class="youtube-lesson-caption">Watch video</span>
+              <a class="lesson-pdf-link" href="assets/lessons/Lesson%20001%20Water%20Polo.pdf" aria-label="Open PDF for Water Polo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+                <span>Open PDF</span>
+                <span class="lesson-action-detail">Read or print</span>
               </a>
-              <button class="lesson-download-link is-pending" type="button" aria-label="Download unavailable" title="Download coming soon" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></button>
+              <a class="youtube-lesson-link" href="https://youtu.be/RruCYEb-5Nw" target="_blank" rel="noopener" aria-label="Watch read-along for Water Polo on YouTube">
+                <svg class="lesson-video-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor"/><path d="m10 8 6 4-6 4z" fill="white"/></svg>
+                <span>Watch read-along</span>
+                <span class="lesson-action-detail">Follow along with Johnny</span>
+              </a>
+              <a class="lesson-download-link" href="assets/lessons/Lesson%20001%20Water%20Polo.pdf" download aria-label="Download PDF for Water Polo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+                <span>Download PDF</span>
+              </a>
             </div>
           </article>
 
@@ -373,12 +451,20 @@
               <span>#motor-activity</span>
             </div>
             <div class="lesson-actions" aria-label="Lesson links">
-              <a class="lesson-pdf-link" href="assets/lessons/Lesson%20002%20626%20Wasn%27t%20The%20First.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>Open PDF</span></a>
-              <a class="youtube-lesson-link" href="https://youtu.be/5Xg5A6thKuc" target="_blank" rel="noopener" aria-label="Watch 626 Wasn't the First read-along on YouTube">
-                <svg class="lesson-video-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor"/><path d="m10 8 6 4-6 4z" fill="white"/></svg>
-                <span class="youtube-lesson-caption">Watch video</span>
+              <a class="lesson-pdf-link" href="assets/lessons/Lesson%20002%20626%20Wasn%27t%20The%20First.pdf" aria-label="Open PDF for 626 Wasn't the First">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+                <span>Open PDF</span>
+                <span class="lesson-action-detail">Read or print</span>
               </a>
-              <button class="lesson-download-link is-pending" type="button" aria-label="Download unavailable" title="Download coming soon" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></button>
+              <a class="youtube-lesson-link" href="https://youtu.be/5Xg5A6thKuc" target="_blank" rel="noopener" aria-label="Watch read-along for 626 Wasn't the First on YouTube">
+                <svg class="lesson-video-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor"/><path d="m10 8 6 4-6 4z" fill="white"/></svg>
+                <span>Watch read-along</span>
+                <span class="lesson-action-detail">Follow along with Johnny</span>
+              </a>
+              <a class="lesson-download-link" href="assets/lessons/Lesson%20002%20626%20Wasn%27t%20The%20First.pdf" download aria-label="Download PDF for 626 Wasn't the First">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+                <span>Download PDF</span>
+              </a>
             </div>
           </article>
 
@@ -410,15 +496,34 @@
               <span>#motor-activity</span>
             </div>
             <div class="lesson-actions" aria-label="Lesson links">
-              <a class="lesson-pdf-link" href="assets/lessons/Lesson%20003%20Scrawny%E2%80%99s%20SD%20Hot%20Spots.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>Open PDF</span></a>
-              <a class="youtube-lesson-link" href="https://youtu.be/QgY3At8NAWs" target="_blank" rel="noopener" aria-label="Watch Scrawny's SD Hot Spots read-along on YouTube">
-                <svg class="lesson-video-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor"/><path d="m10 8 6 4-6 4z" fill="white"/></svg>
-                <span class="youtube-lesson-caption">Watch video</span>
+              <a class="lesson-pdf-link" href="assets/lessons/Lesson%20003%20Scrawny%E2%80%99s%20SD%20Hot%20Spots.pdf" aria-label="Open PDF for Scrawny's SD Hot Spots">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+                <span>Open PDF</span>
+                <span class="lesson-action-detail">Read or print</span>
               </a>
-              <button class="lesson-download-link is-pending" type="button" aria-label="Download unavailable" title="Download coming soon" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></button>
+              <a class="youtube-lesson-link" href="https://youtu.be/QgY3At8NAWs" target="_blank" rel="noopener" aria-label="Watch read-along for Scrawny's SD Hot Spots on YouTube">
+                <svg class="lesson-video-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor"/><path d="m10 8 6 4-6 4z" fill="white"/></svg>
+                <span>Watch read-along</span>
+                <span class="lesson-action-detail">Follow along with Johnny</span>
+              </a>
+              <a class="lesson-download-link" href="assets/lessons/Lesson%20003%20Scrawny%E2%80%99s%20SD%20Hot%20Spots.pdf" download aria-label="Download PDF for Scrawny's SD Hot Spots">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+                <span>Download PDF</span>
+              </a>
             </div>
           </article>
         </div>
+
+        <section class="library-release" aria-labelledby="library-release-title">
+          <span class="library-release-calendar" aria-hidden="true"></span>
+          <h2 id="library-release-title">The library is always growing.</h2>
+          <p class="library-release-summary">New lessons. New topics. Always free.</p>
+          <p>Follow Scrawny’s Library on YouTube to keep up with new releases.</p>
+          <a class="library-youtube-link library-release-link" href="https://www.youtube.com/@GetScrawny" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor"/><path d="m10 8 6 4-6 4z" fill="white"/></svg>
+            Visit YouTube channel
+          </a>
+        </section>
       </section>
     </main>
 
