@@ -11527,7 +11527,7 @@ body:has(.home-page),
   background:
     linear-gradient(180deg, rgba(173, 203, 227, 0) 0 68%, #adcbe3 100%),
     linear-gradient(90deg, rgba(231, 239, 246, 0.7) 0 42%, rgba(173, 203, 227, 0.24) 62%, rgba(173, 203, 227, 0.02) 100%),
-    url("assets/HeroHumanBackground.JPG") center right / cover no-repeat !important;
+    url("assets/HomePageHero_New12-2026.png") center right / cover no-repeat !important;
   box-shadow: none !important;
 }
 
@@ -11607,7 +11607,7 @@ body:has(.home-page),
     background:
       linear-gradient(180deg, rgba(173, 203, 227, 0) 0 68%, #adcbe3 100%),
       linear-gradient(180deg, rgba(231, 239, 246, 0.66), rgba(173, 203, 227, 0.2)),
-      url("assets/HeroHumanBackground.JPG") center / cover no-repeat !important;
+      url("assets/HomePageHero_New12-2026.png") center / cover no-repeat !important;
   }
 
   .home-page .hero-copy {
@@ -12487,7 +12487,7 @@ body.plantlyfe-body .site-footer p {
   background:
     linear-gradient(180deg, rgba(173, 203, 227, 0) 0 72%, #adcbe3 100%),
     linear-gradient(90deg, rgba(231, 239, 246, 0.78) 0 39%, rgba(173, 203, 227, 0.34) 60%, rgba(173, 203, 227, 0.02) 100%),
-    url("assets/HeroHumanBackground.JPG") right bottom / contain no-repeat,
+    url("assets/HomePageHero_New12-2026.png") right bottom / contain no-repeat,
     #adcbe3 !important;
 }
 
@@ -12503,7 +12503,7 @@ body.plantlyfe-body .site-footer p {
     background:
       linear-gradient(180deg, rgba(173, 203, 227, 0) 0 72%, #adcbe3 100%),
       linear-gradient(180deg, rgba(231, 239, 246, 0.72), rgba(173, 203, 227, 0.18)),
-      url("assets/HeroHumanBackground.JPG") center bottom / contain no-repeat,
+      url("assets/HomePageHero_New12-2026.png") center bottom / contain no-repeat,
       #adcbe3 !important;
   }
 }
