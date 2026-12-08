@@ -1,0 +1,119 @@
+.lessons-page .library-holiday {
+  position: relative;
+  isolation: isolate;
+}
+
+.library-holiday-lights,
+.library-holiday-snow {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+
+.library-holiday-lights {
+  inset: 0 0 auto;
+  height: 9%;
+  display: flex;
+  z-index: 2;
+}
+
+.library-holiday-strand {
+  position: relative;
+  flex: 1;
+  height: 68%;
+}
+
+/* A non-scaling stroke keeps the curved wire equally thick at every width. */
+.library-holiday-strand svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: #354c3d;
+  stroke-width: 2px;
+}
+
+.library-holiday-strand i {
+  position: absolute;
+  left: var(--bulb-x);
+  top: var(--bulb-y);
+  width: clamp(4px, 0.65vw, 10px);
+  height: clamp(7px, 1.05vw, 16px);
+  border: 1px solid var(--bulb-color);
+  border-radius: 45% 45% 50% 50%;
+  background: var(--bulb-color);
+  box-shadow: 0 0 6px 1px var(--bulb-glow), inset 1px 1px 2px #ffffffb3;
+  transform: translate(-50%, -1px) rotate(var(--bulb-angle, 0deg));
+  transform-origin: top center;
+}
+
+.library-holiday-strand i::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: -1px;
+  width: calc(100% + 2px);
+  height: 3px;
+  border-radius: 1px;
+  background: #354c3d;
+}
+
+.library-holiday-strand i:nth-of-type(1) { --bulb-x: 6%; --bulb-y: 22.56%; --bulb-angle: 15deg; --bulb-color: #f14b57; --bulb-glow: #f14b5780; }
+.library-holiday-strand i:nth-of-type(2) { --bulb-x: 20%; --bulb-y: 64%; --bulb-angle: 10deg; --bulb-color: #3e8aff; --bulb-glow: #3e8aff80; }
+.library-holiday-strand i:nth-of-type(3) { --bulb-x: 35%; --bulb-y: 91%; --bulb-angle: 5deg; --bulb-color: #ffcf43; --bulb-glow: #ffcf4390; }
+.library-holiday-strand i:nth-of-type(4) { --bulb-x: 50%; --bulb-y: 100%; --bulb-color: #2bcd79; --bulb-glow: #2bcd7980; }
+.library-holiday-strand i:nth-of-type(5) { --bulb-x: 65%; --bulb-y: 91%; --bulb-angle: -5deg; --bulb-color: #bb66ed; --bulb-glow: #bb66ed80; }
+.library-holiday-strand i:nth-of-type(6) { --bulb-x: 80%; --bulb-y: 64%; --bulb-angle: -10deg; --bulb-color: #ff923b; --bulb-glow: #ff923b80; }
+.library-holiday-strand i:nth-of-type(7) { --bulb-x: 94%; --bulb-y: 22.56%; --bulb-angle: -15deg; --bulb-color: #25c8df; --bulb-glow: #25c8df80; }
+
+.library-holiday-snow {
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Tall, narrow tracks make percentage-based travel follow the hero's height. */
+.library-holiday-flake {
+  position: absolute;
+  left: var(--x);
+  top: 0;
+  width: var(--size);
+  height: 100%;
+  opacity: var(--alpha);
+  transform: translateY(var(--rest));
+}
+
+.library-holiday-flake::after {
+  content: "";
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px #486f8799;
+}
+
+.library-holiday.is-snow-ready .library-holiday-flake {
+  animation: library-holiday-fall var(--duration) linear var(--delay) infinite;
+  animation-play-state: paused;
+}
+
+.library-holiday.is-snow-running .library-holiday-flake { animation-play-state: running; }
+
+@keyframes library-holiday-fall {
+  from { transform: translate3d(0, -8%, 0); }
+  to { transform: translate3d(var(--drift), 108%, 0); }
+}
+
+@media (max-width: 600px) {
+  .library-holiday-flake:nth-child(n + 25) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .library-holiday.is-snow-ready .library-holiday-flake {
+    animation: none !important;
+    transform: translateY(var(--rest));
+  }
+}
