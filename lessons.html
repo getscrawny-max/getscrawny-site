@@ -8,27 +8,41 @@
       name="description"
       content="Free educational lessons and read-along videos from Scrawny's Library, separate from Get Scrawny's adaptive personal-training services."
     >
-    <link rel="preload" href="styles.css?v=library-lesson-010-video" as="style">
-    <link rel="stylesheet" href="styles.css?v=library-lesson-010-video">
+    <link rel="preload" href="styles.css?v=library-shop-nav-2" as="style">
+    <link rel="stylesheet" href="styles.css?v=library-shop-nav-2">
     <link rel="stylesheet" href="assets/library-holiday.css?v=2">
+    <link rel="stylesheet" href="assets/site-headings.css?v=2">
+    <link rel="stylesheet" href="assets/library.css?v=9">
+    <link rel="stylesheet" href="assets/site-header.css?v=3">
     <script src="assets/library-holiday.js?v=2" defer></script>
   </head>
-  <body>
-    <header class="site-header" data-header>
-      <a class="brand" href="index.html#top" aria-label="Get Scrawny home">
-        <img class="brand-logo" src="assets/Logo_White.png" alt="Get Scrawny">
+  <body class="library-page">
+    <header class="main-site-header" data-header>
+      <a href="index.html#top" aria-label="Get Scrawny home">
+        <img src="assets/Logo_White.png" width="3663" height="1001" alt="Get Scrawny">
       </a>
 
-      <nav class="primary-nav" aria-label="Main navigation">
-        <a class="home-link" href="index.html#top">Home</a>
-        <a class="home-link" href="lessons.html" aria-current="page">Library</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#top">Home</a>
+        <a href="lessons.html" aria-current="page">Library</a>
+        <a href="https://getscrawny.printful.me/" target="_blank" rel="noopener" aria-label="Shop (opens in a new tab)" title="Opens in a new tab">Shop<span aria-hidden="true">&#8599;</span></a>
       </nav>
 
     </header>
 
     <main class="lessons-page">
       <section class="lessons-hero library-image-hero library-holiday" aria-labelledby="library-page-title">
-        <img class="library-hero-image" src="assets/ScrawnysLibraryBackground&Title.PNG" width="1672" height="941" alt="" aria-hidden="true">
+        <img
+          class="library-hero-image"
+          src="assets/library-hero-tree.png"
+          srcset="assets/library-hero-tree-900.png 900w, assets/library-hero-tree.png 1800w"
+          sizes="100vw"
+          width="1800"
+          height="1014"
+          fetchpriority="high"
+          alt=""
+          aria-hidden="true"
+        >
         <h1 id="library-page-title" class="visually-hidden">Scrawny's Library</h1>
         <div class="library-holiday-lights" aria-hidden="true">
           <span class="library-holiday-strand"><svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><path d="M0 0 Q50 200 100 0" vector-effect="non-scaling-stroke"/></svg><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -71,7 +85,7 @@
           <p>
             The lessons follow a question-and-answer format familiar to families and practitioners who use the Spellers Method/S2C. These materials are offered as free educational resources, separate from Get Scrawny’s adaptive personal-training services.
           </p>
-          <p>
+          <p class="library-scope-note">
             <strong>Get Scrawny does not provide spelling instruction, communication therapy, or S2C sessions. Our paid coaching focuses exclusively on adaptive fitness, physical exercise, and intentional movement.</strong>
           </p>
         </div>

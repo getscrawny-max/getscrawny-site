@@ -11962,6 +11962,30 @@ body:has(.home-page),
   }
 }
 
+.primary-nav .shop-link-arrow {
+  margin-inline-start: 0.25em;
+  font-family: system-ui, sans-serif;
+  font-size: 0.7em;
+  font-style: normal;
+  line-height: 1;
+}
+
+@media (max-width: 620px) {
+  .site-header:has(.shop-link) {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+  }
+
+  .site-header:has(.shop-link) .brand {
+    width: min(100%, clamp(143px, 41vw, 192px));
+    justify-self: start;
+  }
+
+  .site-header:has(.shop-link) .brand-logo {
+    width: 100% !important;
+    max-width: 92.5% !important;
+  }
+}
+
 /* Arcade game color identities */
 :root {
   --alien-bright: #78ff32;

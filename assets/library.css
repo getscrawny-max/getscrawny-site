@@ -1,0 +1,265 @@
+.library-page {
+  --library-charcoal: #181a1c;
+  --library-backdrop: #3c3d3f;
+  --library-on-backdrop: #eeebe4;
+  --library-control: #c4c2ba;
+  --library-paper: #d6d3ca;
+  --library-muted: #454540;
+  --library-rule: #92918a;
+  --library-blue: #2160df;
+  --library-focus: #1649ad;
+  --library-lesson-glow: 0 0 0 1px #82b1ff99, 0 0 22px #629bff59, 0 8px 18px #181a1c4d;
+  --library-youtube-red: #a62624;
+  --library-youtube-dark: #81201e;
+  --library-youtube-tint: #e4c2ba;
+  --library-youtube-hover: #edc8be;
+  --library-youtube-border: #ab5750;
+}
+
+/* Match the homepage's neutral surfaces around the illustrated hero. */
+body.library-page,
+.library-page .lessons-page {
+  background: var(--library-backdrop);
+  color: var(--library-on-backdrop);
+}
+
+.library-page .lessons-page .library-image-hero {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 34% 8%, #c3c4ad, transparent 50%),
+    linear-gradient(164deg, #879eae, #a0b1b8 64%, #b2b9a6) !important;
+}
+
+/* The sunbeams sit behind the transparent illustration, below the holiday layers. */
+.library-page .library-image-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: -8%;
+  content: "";
+  pointer-events: none;
+  transform-origin: 34% 8%;
+  background: conic-gradient(
+    at 34% 8%,
+    transparent 92deg, #f5dfac70 108deg, transparent 124deg,
+    #f5dfac80 139deg, transparent 151deg,
+    #f5dfac88 168deg, transparent 181deg,
+    #f5dfac7d 196deg, transparent 211deg,
+    #f5dfac73 229deg, transparent 246deg
+  );
+  mask-image: radial-gradient(ellipse at 34% 8%, #000 18%, transparent 77%);
+  opacity: 0.68;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .library-page .library-image-hero::before {
+    animation: library-sunlight 11s ease-in-out infinite;
+  }
+}
+
+@keyframes library-sunlight {
+  0%, 100% { transform: rotate(-6deg); opacity: 0.58; }
+  50% { transform: rotate(7deg); opacity: 0.84; }
+}
+
+.library-page .lessons-page .lesson-web {
+  background: var(--library-backdrop) !important;
+  color: var(--library-on-backdrop) !important;
+  box-shadow: none !important;
+}
+
+.library-page .lessons-page h2 {
+  color: var(--library-charcoal) !important;
+}
+
+@media (max-width: 760px) {
+  .lessons-page .library-lesson-card h2 {
+    font-size: clamp(1.25rem, 4.8vw, 1.6rem);
+  }
+}
+
+.library-page .lesson-web > .section-heading p {
+  color: var(--library-on-backdrop) !important;
+}
+
+.library-page .lesson-web > .section-heading .library-scope-note {
+  font-size: calc(var(--body-medium) + 0.125rem) !important;
+}
+
+.library-page :is(.library-youtube, .library-release) {
+  background: var(--library-paper);
+  border-color: var(--library-rule);
+  color: var(--library-muted);
+}
+
+.library-page .site-footer {
+  background: var(--library-charcoal);
+  border-top: 0;
+  color: #e5e7eb;
+}
+
+.library-page .library-youtube-feature iframe {
+  background: var(--library-charcoal);
+}
+
+.library-page .library-youtube-copy .library-youtube-link {
+  background: var(--library-youtube-red);
+}
+
+.library-page .library-youtube-copy .library-youtube-link:is(:hover, :focus-visible) {
+  background: var(--library-youtube-dark);
+}
+
+.library-page .library-release .library-release-link {
+  border-color: var(--library-youtube-border);
+  color: var(--library-youtube-dark);
+}
+
+.library-page .library-release-link svg {
+  color: currentColor;
+}
+
+.library-page .library-release .library-release-link:is(:hover, :focus-visible) {
+  border-color: var(--library-youtube-red);
+  background: var(--library-youtube-tint);
+}
+
+.library-page .lesson-toolbar .lesson-sort-control select {
+  min-height: 34px;
+  padding: 4px 22px 4px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--library-rule);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  color-scheme: dark;
+  font-weight: 600;
+}
+
+.library-page .lesson-toolbar .lesson-sort-control::after {
+  right: 5px;
+}
+
+.library-page .lesson-toolbar .lesson-sort-control select:is(:hover, :focus-visible) {
+  border-bottom-color: var(--library-on-backdrop);
+  background: transparent;
+}
+
+@media (pointer: coarse) {
+  .library-page .lesson-toolbar .lesson-sort-control select {
+    min-height: 44px;
+  }
+}
+
+.library-page .lesson-topic {
+  background: var(--library-paper);
+  color: var(--library-charcoal);
+  border-color: var(--lesson-border, var(--library-rule));
+  box-shadow: var(--lesson-shadow, none);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.library-page :is(.lesson-count, .lesson-toolbar .lesson-sort-control) {
+  color: var(--library-on-backdrop);
+}
+
+.library-page .lessons-page :is(a, button, select):focus-visible {
+  outline: 2px solid var(--library-focus);
+  outline-offset: 3px;
+}
+
+.library-page .lessons-page :is(.lesson-topic, select):focus-visible {
+  outline-color: #a8caff;
+}
+
+.library-page .lessons-page .library-lesson-card {
+  background: var(--library-paper) !important;
+  border-color: var(--lesson-border, var(--library-rule)) !important;
+  box-shadow: var(--lesson-shadow, 0 4px 14px #181a1c0a) !important;
+  color: var(--library-charcoal) !important;
+  backdrop-filter: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+/* Fade a second halo over the card's steady blue outline. */
+.library-page .lessons-page .library-lesson-card::after {
+  background: transparent;
+  box-shadow: 0 0 0 1px #90beff, 0 0 18px #5195ffa6, 0 0 36px #3178ef8c;
+  opacity: 0;
+}
+
+.library-page .library-lesson-card:focus-within,
+.library-page .lesson-topic[aria-pressed="true"] {
+  --lesson-border: var(--library-blue);
+  --lesson-shadow: var(--library-lesson-glow);
+  z-index: 2;
+}
+
+@media (hover: hover) {
+  .library-page :is(.library-lesson-card, .lesson-topic):hover {
+    --lesson-border: var(--library-blue);
+    --lesson-shadow: var(--library-lesson-glow);
+    z-index: 2;
+  }
+
+  .library-page .lessons-page .library-lesson-card:hover::after {
+    opacity: 0.55;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .library-page .lessons-page .library-lesson-card:hover::after {
+    animation: library-lesson-halo 2.8s ease-in-out infinite;
+  }
+}
+
+@keyframes library-lesson-halo {
+  0%, 100% { opacity: 0.24; }
+  50% { opacity: 0.82; }
+}
+
+.library-page .library-lesson-card .lesson-type {
+  color: var(--library-muted);
+}
+
+.library-page .lessons-page .lesson-actions .lesson-pdf-link {
+  background: var(--library-control);
+  border-color: var(--library-rule);
+  color: var(--library-charcoal);
+}
+
+.library-page .lessons-page .lesson-actions .lesson-pdf-link:is(:hover, :focus-visible) {
+  background: var(--library-paper);
+  border-color: var(--library-muted);
+}
+
+.library-page .lessons-page .lesson-actions .youtube-lesson-link {
+  background: var(--library-youtube-tint);
+  border-color: var(--library-youtube-border);
+  color: var(--library-youtube-dark);
+}
+
+.library-page .lessons-page .lesson-actions .youtube-lesson-link:is(:hover, :focus-visible) {
+  background: var(--library-youtube-hover);
+  border-color: var(--library-youtube-red);
+}
+
+.library-page .lessons-page .lesson-actions .lesson-video-icon {
+  color: var(--library-youtube-red);
+}
+
+.library-page .lessons-page .lesson-actions .lesson-download-link {
+  color: var(--library-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .library-page .lessons-page .library-lesson-card,
+  .library-page .lesson-topic,
+  .library-page .lesson-pdf-preview img {
+    transition: none;
+  }
+
+  .library-page .lesson-pdf-preview:is(:hover, :focus-visible) img {
+    transform: none;
+  }
+}

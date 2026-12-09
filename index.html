@@ -8,93 +8,107 @@
       name="description"
       content="Get Scrawny provides adaptive personal training and intentional motor coaching, grounded in purposeful movement, access, and individual goals."
     >
-    <link rel="preload" href="styles.css?v=home-hero-2026-12" as="style">
-    <link rel="stylesheet" href="styles.css?v=home-hero-2026-12">
+    <link rel="stylesheet" href="assets/site-header.css?v=3">
+    <link rel="stylesheet" href="assets/site-headings.css?v=2">
+    <link rel="stylesheet" href="home.css?v=hero-loop-2">
+    <script src="home.js?v=hero-loop-2" defer></script>
   </head>
   <body>
-    <header class="site-header" data-header>
-      <a class="brand" href="index.html#top" aria-label="Get Scrawny home">
-        <img class="brand-logo" src="assets/Logo_White.png" alt="Get Scrawny">
+    <header class="main-site-header" data-header>
+      <a href="index.html#top" aria-label="Get Scrawny home">
+        <img src="assets/Logo_White.png" width="3663" height="1001" alt="Get Scrawny">
       </a>
 
-      <nav class="primary-nav" aria-label="Main navigation">
-        <a class="home-link" href="index.html#top" aria-current="page">Home</a>
-        <a class="home-link" href="lessons.html">Library</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#top" aria-current="page">Home</a>
+        <a href="lessons.html">Library</a>
+        <a href="https://getscrawny.printful.me/" target="_blank" rel="noopener" aria-label="Shop (opens in a new tab)" title="Opens in a new tab">Shop<span aria-hidden="true">&#8599;</span></a>
       </nav>
 
     </header>
 
     <main id="top" class="home-page">
       <section class="hero" aria-labelledby="hero-title">
-        <img class="home-hero-image" src="assets/HomePageHero_New12-2026.png" alt="" aria-hidden="true">
-        <div class="hero-copy">
-          <h1 id="hero-title">
-            <span>Adaptive</span>
-            <span>Personal Training</span>
-          </h1>
-          <p class="hero-text">
-            Individualized adaptive personal training for teenagers and adults with motor-planning and movement challenges. Through strength training, coordination exercises, balance activities, and intentional movement, Get Scrawny helps clients build physical skills in a supportive, one-on-one environment.
-          </p>
-          <div class="hero-actions" aria-label="Primary actions">
-            <a class="button primary" href="#contact">Start a conversation</a>
-            <a class="button secondary" href="#coach">Meet your coach</a>
-          </div>
+        <h1 id="hero-title">
+          <span>Adaptive</span>
+          <span>Personal Training</span>
+        </h1>
+        <div class="hero-art" aria-hidden="true">
+          <img src="assets/home-bench-press-extended.jpg" width="1210" height="681" fetchpriority="high" alt="">
+          <img src="assets/home-bench-press-midway.jpg" width="1210" height="681" fetchpriority="low" alt="" hidden>
+          <img src="assets/home-bench-press-lowered.jpg" width="1210" height="681" fetchpriority="low" alt="" hidden>
         </div>
-
+        <div class="hero-actions" aria-label="Primary actions">
+          <a class="button primary" href="#coach">Meet your coach <span aria-hidden="true">&#8600;</span></a>
+          <a class="button secondary" href="#contact">Book a session</a>
+        </div>
+        <button class="hero-motion" type="button" aria-label="Pause animation" hidden></button>
       </section>
 
       <section class="section education-panel" id="what-we-do" aria-labelledby="what-title">
         <div class="section-heading">
-          <h2 id="what-title">Personal training adapted to how you move.</h2>
-          <p>
-            For individuals with apraxia or other motor-planning challenges, knowing what they want to do and physically carrying out that movement aren't always the same thing. Our athletes may understand an exercise and want to participate, but need additional time, repetition, or the movement broken down into smaller, accessible steps. That's where Get Scrawny comes in.
-          </p>
-          <p>
-            Through individualized strength training, balance exercises, coordination activities, and functional movement practice, we help athletes develop greater confidence and consistency in how they move.
-          </p>
-          <p>
-            Each session is one-on-one and appointment-only at our Oceanside studio. Appointments are scheduled as one-hour blocks with approximately 45–50 minutes of active coaching, leaving room for transitions, regulation, communication, feedback, and individual pacing.
-          </p>
-          <p>
-            Regulation and readiness always come first.
-          </p>
-          <p>
-            Get Scrawny provides exercise-based coaching, not occupational therapy, physical therapy, or communication instruction. We welcome collaboration with each athlete's existing support team.
-          </p>
-          <p>
-            Our work focuses on motor initiation, sequencing, coordination, balance, strength, endurance, and physical participation, with the goal of supporting greater independence in everyday movement.
+          <h2 id="what-title">Personal training adapted to how you move</h2>
+          <p class="training-intro">
+            Individualized adaptive personal training for teenagers and adults with motor-planning and movement challenges. Through strength training, coordination exercises, balance activities, and intentional movement, Get Scrawny helps clients build physical skills in a supportive, one-on-one environment.
           </p>
         </div>
-        <div class="education-grid" aria-label="Adaptive motor coaching outcomes">
-          <article>
-            <span>01</span>
-            <h3>Motor Planning</h3>
-            <p><strong>Tailored to your needs</strong></p>
-            <p>Clear exercise setup, modeling, rhythm, repetition, and body-based cues help athletes practice initiating, sequencing, and completing movements.</p>
-            <p>We work toward decreasing support while adapting exercises to each athlete's strengths. The goal is to develop greater control, consistency, and independence in the movement itself.</p>
-          </article>
-          <article>
-            <span>02</span>
-            <h3>Functional Movement</h3>
-            <p><strong>Our athletes can move!</strong></p>
-            <p>Through strength training, balance exercises, coordination activities, and functional movement practice, athletes build physical skills that support everyday participation.</p>
-            <p>Equipment such as a functional trainer, dumbbells, resistance bands, and a BOSU balance trainer gives us different ways to adapt exercises to each athlete's abilities and goals.</p>
-            <p>Moving is one thing. Moving with intention is the next step.</p>
-          </article>
-          <article>
-            <span>03</span>
-            <h3>Participation</h3>
-            <p><strong>At your own pace</strong></p>
-            <p>Every session is built around patience, accessibility, autonomy, and respect for each athlete's individual goals.</p>
-            <p>We will never force someone to perform a movement. Instead, we provide the time, exercise adaptations, encouragement, and support they need to participate comfortably, practice new skills, and progress at their own pace.</p>
-            <p>And we'll be their biggest cheerleaders along the way.</p>
-          </article>
+        <div class="training-topics">
+          <div class="topic-selector" role="group" aria-label="Training topics" hidden>
+            <button type="button" aria-controls="training-approach" aria-pressed="true">Our approach</button>
+            <button type="button" aria-controls="training-sessions" aria-pressed="false">What to expect</button>
+            <button type="button" aria-controls="training-planning" aria-pressed="false">Motor Planning</button>
+            <button type="button" aria-controls="training-movement" aria-pressed="false">Functional Movement</button>
+            <button type="button" aria-controls="training-participation" aria-pressed="false">Participation</button>
+          </div>
+          <div class="topic-details" aria-live="polite">
+            <article id="training-approach">
+              <h3>Our approach</h3>
+              <p>
+                For individuals with apraxia or other motor-planning challenges, knowing what they want to do and physically carrying out that movement aren't always the same thing. Our athletes may understand an exercise and want to participate, but need additional time, repetition, or the movement broken down into smaller, accessible steps. That's where Get Scrawny comes in.
+              </p>
+              <p>
+                Our work focuses on motor initiation, sequencing, coordination, balance, strength, endurance, and physical participation, with the goal of supporting greater independence in everyday movement.
+              </p>
+            </article>
+            <article id="training-sessions">
+              <h3>What to expect</h3>
+              <p>
+                Each session is one-on-one and appointment-only at our Oceanside studio. Appointments are scheduled as one-hour blocks with approximately 45–50 minutes of active coaching, leaving room for transitions, regulation, communication, feedback, and individual pacing.
+              </p>
+              <p>
+                Regulation and readiness always come first.
+              </p>
+              <p>
+                Get Scrawny provides exercise-based coaching, not occupational therapy, physical therapy, or communication instruction. We welcome collaboration with each athlete's existing support team.
+              </p>
+            </article>
+            <article id="training-planning">
+              <h3>Motor Planning</h3>
+              <p><strong>Tailored to your needs</strong></p>
+              <p>Clear exercise setup, modeling, rhythm, repetition, and body-based cues help athletes practice initiating, sequencing, and completing movements.</p>
+              <p>We work toward decreasing support while adapting exercises to each athlete's strengths. The goal is to develop greater control, consistency, and independence in the movement itself.</p>
+            </article>
+            <article id="training-movement">
+              <h3>Functional Movement</h3>
+              <p><strong>Our athletes can move!</strong></p>
+              <p>Through strength training, balance exercises, coordination activities, and functional movement practice, athletes build physical skills that support everyday participation.</p>
+              <p>Equipment such as a functional trainer, dumbbells, resistance bands, and a BOSU balance trainer gives us different ways to adapt exercises to each athlete's abilities and goals.</p>
+              <p>Moving is one thing. Moving with intention is the next step.</p>
+            </article>
+            <article id="training-participation">
+              <h3>Participation</h3>
+              <p><strong>At your own pace</strong></p>
+              <p>Every session is built around patience, accessibility, autonomy, and respect for each athlete's individual goals.</p>
+              <p>We will never force someone to perform a movement. Instead, we provide the time, exercise adaptations, encouragement, and support they need to participate comfortably, practice new skills, and progress at their own pace.</p>
+              <p>And we'll be their biggest cheerleaders along the way.</p>
+            </article>
+          </div>
         </div>
       </section>
 
       <section class="feature-band" id="who" aria-labelledby="who-title">
         <div class="feature-copy">
-          <h2 id="who-title">Everyone deserves support that grows with them.</h2>
+          <h2 id="who-title">Everyone deserves support that grows with them</h2>
           <p>
             Get Scrawny provides individualized adaptive personal training for teenagers and adults, including autistic people, nonspeaking and unreliably speaking people, and individuals with apraxia, dyspraxia, developmental disabilities, or acquired disabilities.
           </p>
@@ -115,54 +129,46 @@
 
       <section class="coach-section" id="coach" aria-labelledby="coach-title">
         <figure class="coach-photo">
-          <img src="assets/coach-photo.jpeg" alt="Get Scrawny coach smiling in a black polo shirt">
+          <img src="assets/coach-photo.jpeg" width="1067" height="1298" loading="lazy" alt="Get Scrawny coach smiling in a black polo shirt">
         </figure>
         <div class="coach-copy">
           <h2 id="coach-title">Athlete. Coach. Movement Partner.</h2>
-          <p>
-            I’m Johnny, the Certified Adaptive Personal Trainer behind Get Scrawny. Most people know me as Scrawny Johnny.
-          </p>
-          <p>
-            I’ve been moving for as long as I can remember. I grew up on the soccer field before transitioning into competitive swimming and water polo through high school and junior college. When that chapter came to an end, my relationship with movement didn’t. I developed a deeper and more intentional interest in strength, conditioning, fitness, and overall health—both inside and outside of the gym.
-          </p>
-          <p>
-            During college, I worked at a supplement shop inside a gym, where training, nutrition, and community became part of my everyday environment. That experience helped shape the way I approach health today: not simply as an idea, but as something we practice through the way we live and move.
-          </p>
-          <p>
-            Academically, I studied Kinesiology at Mt. San Antonio College and Speech-Language Pathology at Cal State San Marcos. Those two areas reflected my growing interests in human movement, individual abilities, and the different ways people interact with the world around them.
-          </p>
-          <p>
-            Beginning in 2020, I spent nearly five years working as a spelling provider at Spellers Center San Diego, supporting nonspeaking individuals through individualized, one-on-one instruction. That experience deepened my understanding of motor-planning challenges, the importance of patient instruction, and the value of respecting each person's autonomy and individual pace.
-          </p>
-          <p>
-            Although that experience remains an important part of my professional background, my work today is focused on adaptive personal training. Through Get Scrawny, I provide exercise-based coaching centered on physical movement, strength, coordination, balance, and individual fitness goals—not spelling or communication instruction.
-          </p>
-          <p>
-            My approach combines my lifelong passion for fitness with an appreciation for the different ways people plan, initiate, and execute movement. Whether we're practicing a new exercise, building strength, coordinating multiple steps, or finding a more accessible way to participate, each session is designed around the athlete's abilities, goals, and progress.
-          </p>
-          <p>
-            The goal is simple: Help each athlete develop greater confidence, control, and independence in how they move.
-          </p>
+          <p class="coach-bio-hint" id="coach-bio-hint">Scroll to read the full bio <span aria-hidden="true">&darr;</span></p>
+          <div class="coach-bio" role="region" tabindex="0" aria-label="Johnny’s bio" aria-describedby="coach-bio-hint">
+            <p>
+              I’m Johnny, the Certified Adaptive Personal Trainer behind Get Scrawny. Most people know me as Scrawny Johnny.
+            </p>
+            <p>
+              I’ve been moving for as long as I can remember. I grew up on the soccer field before transitioning into competitive swimming and water polo through high school and junior college. When that chapter came to an end, my relationship with movement didn’t. I developed a deeper and more intentional interest in strength, conditioning, fitness, and overall health—both inside and outside of the gym.
+            </p>
+            <p>
+              During college, I worked at a supplement shop inside a gym, where training, nutrition, and community became part of my everyday environment. That experience helped shape the way I approach health today: not simply as an idea, but as something we practice through the way we live and move.
+            </p>
+            <p>
+              Academically, I studied Kinesiology at Mt. San Antonio College and Speech-Language Pathology at Cal State San Marcos. Those two areas reflected my growing interests in human movement, individual abilities, and the different ways people interact with the world around them.
+            </p>
+            <p>
+              Beginning in 2020, I spent nearly five years working as a spelling provider at Spellers Center San Diego, supporting nonspeaking individuals through individualized, one-on-one instruction. That experience deepened my understanding of motor-planning challenges, the importance of patient instruction, and the value of respecting each person's autonomy and individual pace.
+            </p>
+            <p>
+              Although that experience remains an important part of my professional background, my work today is focused on adaptive personal training. Through Get Scrawny, I provide exercise-based coaching centered on physical movement, strength, coordination, balance, and individual fitness goals—not spelling or communication instruction.
+            </p>
+            <p>
+              My approach combines my lifelong passion for fitness with an appreciation for the different ways people plan, initiate, and execute movement. Whether we're practicing a new exercise, building strength, coordinating multiple steps, or finding a more accessible way to participate, each session is designed around the athlete's abilities, goals, and progress.
+            </p>
+            <p>
+              The goal is simple: Help each athlete develop greater confidence, control, and independence in how they move.
+            </p>
+          </div>
         </div>
       </section>
 
       <section class="contact-section" id="contact" aria-labelledby="contact-title">
         <div class="contact-copy">
-          <p class="eyebrow">CONTACT US</p>
-          <h2 id="contact-title">Let's talk about your fitness and movement goals.</h2>
+          <h2 id="contact-title">Let's talk about your fitness and movement goals</h2>
           <p>
             Tell us a little about the athlete, their current abilities, and what they'd like to work toward. Whether it's building strength, improving coordination, practicing functional movements, or becoming more confident with exercise, we'd love to explore how Get Scrawny can support their goals through individualized adaptive personal training.
           </p>
-        </div>
-        <div class="contact-details">
-          <div class="contact-form simplepractice-contact">
-            <h3>Get in touch</h3>
-            <p>Send a message through SimplePractice to ask about adaptive personal training and share your goals.</p>
-            <div class="spwidget-button-wrapper">
-              <a href="https://jonathan-perez.clientsecure.me" class="button primary spwidget-button" data-spwidget-scope-id="6872de5b-6467-4839-b7ac-042fe6befa4a" data-spwidget-scope-uri="jonathan-perez" data-spwidget-application-id="7c72cb9f9a9b913654bb89d6c7b4e71a77911b30192051da35384b4d0c6d505b" data-spwidget-channel="embedded_widget" data-spwidget-type="Contact form" data-spwidget-contact data-spwidget-scope-global data-spwidget-autobind>Contact</a>
-            </div>
-            <p class="simplepractice-contact-fallback"><a href="https://jonathan-perez.clientsecure.me/contact-widget" target="_blank" rel="noopener">Open the contact form in a new tab</a></p>
-          </div>
           <address class="contact-location" aria-label="Get Scrawny location">
             <span class="contact-location-label">Location</span>
             <a class="contact-location-address" href="https://www.google.com/maps/search/?api=1&amp;query=3355+Mission+Avenue+Suite+215+Oceanside+CA+92058" target="_blank" rel="noopener" aria-label="Open Get Scrawny location in maps">
@@ -172,6 +178,18 @@
             </a>
             <span class="contact-location-note">By appointment only.</span>
           </address>
+        </div>
+        <div class="contact-form simplepractice-contact">
+          <div class="simplepractice-contact-intro">
+            <h3>Get in touch</h3>
+            <p>Send a message through SimplePractice to ask about adaptive personal training and share your goals.</p>
+          </div>
+          <div class="simplepractice-contact-actions">
+            <div class="spwidget-button-wrapper">
+              <a href="https://jonathan-perez.clientsecure.me" class="button primary spwidget-button" data-spwidget-scope-id="6872de5b-6467-4839-b7ac-042fe6befa4a" data-spwidget-scope-uri="jonathan-perez" data-spwidget-application-id="7c72cb9f9a9b913654bb89d6c7b4e71a77911b30192051da35384b4d0c6d505b" data-spwidget-channel="embedded_widget" data-spwidget-type="Contact form" data-spwidget-contact data-spwidget-scope-global data-spwidget-autobind>Ask about scheduling</a>
+            </div>
+            <p class="simplepractice-contact-fallback"><a href="https://jonathan-perez.clientsecure.me/contact-widget" target="_blank" rel="noopener">Open the contact form in a new tab</a></p>
+          </div>
         </div>
       </section>
     </main>
