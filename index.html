@@ -8,10 +8,10 @@
       name="description"
       content="Get Scrawny provides adaptive personal training and intentional motor coaching, grounded in purposeful movement, access, and individual goals."
     >
-    <link rel="stylesheet" href="assets/site-header.css?v=3">
+    <link rel="stylesheet" href="assets/site-header.css?v=4">
     <link rel="stylesheet" href="assets/site-headings.css?v=2">
-    <link rel="stylesheet" href="home.css?v=hero-loop-2">
-    <script src="home.js?v=hero-loop-2" defer></script>
+    <link rel="stylesheet" href="home.css?v=philosophy-heading-1">
+    <script src="home.js?v=hero-loop-3" defer></script>
   </head>
   <body>
     <header class="main-site-header" data-header>
@@ -34,13 +34,50 @@
           <span>Personal Training</span>
         </h1>
         <div class="hero-art" aria-hidden="true">
-          <img src="assets/home-bench-press-extended.jpg" width="1210" height="681" fetchpriority="high" alt="">
-          <img src="assets/home-bench-press-midway.jpg" width="1210" height="681" fetchpriority="low" alt="" hidden>
-          <img src="assets/home-bench-press-lowered.jpg" width="1210" height="681" fetchpriority="low" alt="" hidden>
+          <svg viewBox="0 0 1210 681" width="1210" height="681" preserveAspectRatio="xMaxYMin slice" focusable="false">
+            <defs>
+              <image id="press-top" href="assets/home-bench-press-extended.jpg" width="1210" height="681"/>
+              <image id="press-mid" href="assets/home-bench-press-midway.jpg" width="1210" height="681"/>
+              <image id="press-low" href="assets/home-bench-press-lowered.jpg" width="1210" height="681"/>
+              <linearGradient id="wall-join">
+                <stop stop-color="black"/><stop offset=".12" stop-color="white"/>
+                <stop offset=".90" stop-color="white"/><stop offset="1" stop-color="black"/>
+              </linearGradient>
+              <linearGradient id="wall-bottom" x2="0" y2="1">
+                <stop offset=".9" stop-color="white"/><stop offset="1" stop-color="black"/>
+              </linearGradient>
+              <mask id="wall-fade">
+                <rect width="1210" height="355" fill="url(#wall-bottom)"/>
+              </mask>
+              <mask id="wall-patch">
+                <path fill="url(#wall-join)" d="M665 0H1210V350H1080L1000 360 800 390 665 395Z"/>
+              </mask>
+              <clipPath id="top-outline">
+                <path d="M665 280Q715 276 761 282L790 277 776 231Q770 210 777 182L791 143 761 146 746 121 748 84 762 66 790 62 808 68 817 82 840 79 851 56 882 52 902 65 914 88 912 119 896 138 851 138 841 112 828 125 822 168Q837 216 825 219Q843 232 851 255Q885 242 942 264Q939 248 950 238L967 225Q995 218 1013 239L1024 208Q1013 184 1024 154L1030 111 1015 101 1009 132 957 137 940 111 941 66 958 44 987 39 1008 49 1014 74 1057 61 1068 34 1111 25 1131 41 1141 67 1139 106 1127 125 1073 127 1064 104Q1062 134 1074 163Q1083 200 1073 224Q1073 291 1044 336L1030 365 1000 380 800 406 665 408Z"/>
+              </clipPath>
+              <clipPath id="mid-outline">
+                <path d="M665 280Q714 275 748 281Q736 266 748 247L773 198 750 201 738 181 738 146 756 126 780 124 797 132 803 146 834 145 845 124 877 121 896 133 904 153 902 185 891 200 844 201 833 178 821 188Q809 231 795 250Q817 245 835 260Q887 245 941 263Q938 246 952 235Q970 217 994 229Q1017 229 1027 255L1034 247 1027 211 1022 186 1011 180 1005 199 955 199 942 178 943 144 956 119 992 116 1010 126 1016 146 1056 143 1070 116 1113 111 1131 127 1137 152 1134 184 1121 202 1071 202 1067 187Q1067 210 1081 230Q1106 265 1091 296Q1081 334 1030 365L1000 380 800 406 665 408Z"/>
+              </clipPath>
+              <clipPath id="low-outline">
+                <path d="M665 280Q719 275 760 290L766 274 728 275 719 254 720 223 737 205 760 203 777 209 787 225 807 223 821 206 850 204 870 215 877 235 875 259Q908 252 943 271Q937 249 950 238L965 226 984 226 1001 210 1024 209 1040 214 1048 229 1070 227 1086 205 1117 203 1137 214 1145 234 1145 263 1131 283 1085 285 1074 268Q1073 292 1083 321Q1095 361 1076 391Q1047 402 1019 386L1000 379 800 406 665 408Z"/>
+              </clipPath>
+            </defs>
+            <use href="#press-top"/>
+            <!-- Keep the floor and bench fixed; extend the empty wall above the low pose behind the lift. -->
+            <g mask="url(#wall-patch)">
+              <g mask="url(#wall-fade)">
+                <svg width="1210" height="400" viewBox="0 0 1210 200" preserveAspectRatio="none"><use href="#press-low"/></svg>
+              </g>
+            </g>
+            <use data-pose href="#press-top" clip-path="url(#top-outline)"/>
+            <use data-pose href="#press-mid" clip-path="url(#mid-outline)" hidden=""/>
+            <use data-pose href="#press-low" clip-path="url(#low-outline)" hidden=""/>
+          </svg>
         </div>
         <div class="hero-actions" aria-label="Primary actions">
-          <a class="button primary" href="#coach">Meet your coach <span aria-hidden="true">&#8600;</span></a>
-          <a class="button secondary" href="#contact">Book a session</a>
+          <a class="button primary" href="#contact">Book a session</a>
+          <a class="button secondary" href="#coach">Meet your coach</a>
+          <a class="hero-shop" href="https://getscrawny.printful.me/" target="_blank" rel="noopener" aria-label="Shop (opens in a new tab)">Shop <span aria-hidden="true">&#8599;</span></a>
         </div>
         <button class="hero-motion" type="button" aria-label="Pause animation" hidden></button>
       </section>
@@ -84,20 +121,17 @@
             </article>
             <article id="training-planning">
               <h3>Motor Planning</h3>
-              <p><strong>Tailored to your needs</strong></p>
               <p>Clear exercise setup, modeling, rhythm, repetition, and body-based cues help athletes practice initiating, sequencing, and completing movements.</p>
               <p>We work toward decreasing support while adapting exercises to each athlete's strengths. The goal is to develop greater control, consistency, and independence in the movement itself.</p>
             </article>
             <article id="training-movement">
               <h3>Functional Movement</h3>
-              <p><strong>Our athletes can move!</strong></p>
               <p>Through strength training, balance exercises, coordination activities, and functional movement practice, athletes build physical skills that support everyday participation.</p>
               <p>Equipment such as a functional trainer, dumbbells, resistance bands, and a BOSU balance trainer gives us different ways to adapt exercises to each athlete's abilities and goals.</p>
               <p>Moving is one thing. Moving with intention is the next step.</p>
             </article>
             <article id="training-participation">
               <h3>Participation</h3>
-              <p><strong>At your own pace</strong></p>
               <p>Every session is built around patience, accessibility, autonomy, and respect for each athlete's individual goals.</p>
               <p>We will never force someone to perform a movement. Instead, we provide the time, exercise adaptations, encouragement, and support they need to participate comfortably, practice new skills, and progress at their own pace.</p>
               <p>And we'll be their biggest cheerleaders along the way.</p>
@@ -117,8 +151,8 @@
           </p>
         </div>
         <div class="philosophy-list">
-          <p>Our coaching philosophy centers around:</p>
-          <ul class="check-list" aria-label="Support qualities">
+          <h3 id="philosophy-title">Our coaching philosophy</h3>
+          <ul class="check-list" aria-labelledby="philosophy-title">
             <li>Presumption of competence</li>
             <li>Autonomy and consent</li>
             <li>Adapting to sensory needs</li>
@@ -166,9 +200,6 @@
       <section class="contact-section" id="contact" aria-labelledby="contact-title">
         <div class="contact-copy">
           <h2 id="contact-title">Let's talk about your fitness and movement goals</h2>
-          <p>
-            Tell us a little about the athlete, their current abilities, and what they'd like to work toward. Whether it's building strength, improving coordination, practicing functional movements, or becoming more confident with exercise, we'd love to explore how Get Scrawny can support their goals through individualized adaptive personal training.
-          </p>
           <address class="contact-location" aria-label="Get Scrawny location">
             <span class="contact-location-label">Location</span>
             <a class="contact-location-address" href="https://www.google.com/maps/search/?api=1&amp;query=3355+Mission+Avenue+Suite+215+Oceanside+CA+92058" target="_blank" rel="noopener" aria-label="Open Get Scrawny location in maps">
@@ -183,6 +214,9 @@
           <div class="simplepractice-contact-intro">
             <h3>Get in touch</h3>
             <p>Send a message through SimplePractice to ask about adaptive personal training and share your goals.</p>
+            <p>
+              Tell us a little about the athlete, their current abilities, and what they'd like to work toward. Whether it's building strength, improving coordination, practicing functional movements, or becoming more confident with exercise, we'd love to explore how Get Scrawny can support their goals through individualized adaptive personal training.
+            </p>
           </div>
           <div class="simplepractice-contact-actions">
             <div class="spwidget-button-wrapper">

@@ -18,7 +18,12 @@
   selector.hidden = false;
 
   const art = document.querySelector(".hero-art");
-  const frames = [...art.querySelectorAll("img")];
+  const frames = [...art.querySelectorAll("[data-pose]")];
+  const sources = [...art.querySelectorAll("image")].map(image => {
+    const source = new Image();
+    source.src = image.getAttribute("href");
+    return source;
+  });
   const motionButton = document.querySelector(".hero-motion");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const poses = [0, 1, 2, 1];
@@ -28,13 +33,13 @@
   let inView = !("IntersectionObserver" in window);
 
   function showStep(nextStep) {
-    frames[poses[step]].hidden = true;
-    frames[poses[nextStep]].hidden = false;
+    frames[poses[step]].setAttribute("hidden", "");
+    frames[poses[nextStep]].removeAttribute("hidden");
     step = nextStep;
   }
 
   function syncPlayback() {
-    const ready = frames.every(frame => frame.complete && frame.naturalWidth > 0);
+    const ready = sources.every(source => source.complete && source.naturalWidth > 0);
     const canAnimate = ready && !reducedMotion.matches;
     motionButton.hidden = !canAnimate;
     if (!canAnimate || paused || !inView || document.hidden) {
@@ -56,7 +61,7 @@
   });
   document.addEventListener("visibilitychange", syncPlayback);
   reducedMotion.addEventListener("change", syncPlayback);
-  frames.forEach(frame => frame.addEventListener("load", syncPlayback));
+  sources.forEach(source => source.addEventListener("load", syncPlayback));
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;

@@ -173,6 +173,8 @@ body.library-page,
 }
 
 .library-page .lessons-page .library-lesson-card {
+  --lesson-accent: rgb(var(--lesson-rgb, 89 197 255));
+  --library-lesson-glow: 0 0 0 1px var(--lesson-accent), 0 0 12px rgb(var(--lesson-rgb, 89 197 255) / 65%), 0 0 32px rgb(var(--lesson-rgb, 89 197 255) / 36%);
   background: var(--library-paper) !important;
   border-color: var(--lesson-border, var(--library-rule)) !important;
   box-shadow: var(--lesson-shadow, 0 4px 14px #181a1c0a) !important;
@@ -181,23 +183,23 @@ body.library-page,
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
-/* Fade a second halo over the card's steady blue outline. */
+/* Keep the broad halo steady; only a small filament moves. */
 .library-page .lessons-page .library-lesson-card::after {
   background: transparent;
-  box-shadow: 0 0 0 1px #90beff, 0 0 18px #5195ffa6, 0 0 36px #3178ef8c;
+  box-shadow: 0 0 18px 2px var(--lesson-accent), 0 0 42px 4px rgb(var(--lesson-rgb, 89 197 255) / 55%);
   opacity: 0;
 }
 
 .library-page .library-lesson-card:focus-within,
 .library-page .lesson-topic[aria-pressed="true"] {
-  --lesson-border: var(--library-blue);
+  --lesson-border: var(--lesson-accent, var(--library-blue));
   --lesson-shadow: var(--library-lesson-glow);
   z-index: 2;
 }
 
 @media (hover: hover) {
   .library-page :is(.library-lesson-card, .lesson-topic):hover {
-    --lesson-border: var(--library-blue);
+    --lesson-border: var(--lesson-accent, var(--library-blue));
     --lesson-shadow: var(--library-lesson-glow);
     z-index: 2;
   }
@@ -208,14 +210,29 @@ body.library-page,
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .library-page .lessons-page .library-lesson-card:hover::after {
-    animation: library-lesson-halo 2.8s ease-in-out infinite;
+  .library-page .lessons-page .library-lesson-card:hover::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    width: min(4rem, 22%);
+    height: 7px;
+    top: -3px;
+    left: 12%;
+    background: linear-gradient(90deg, transparent, var(--lesson-accent) 18%, white 50%, var(--lesson-accent) 82%, transparent);
+    clip-path: polygon(0 54%, 26% 40%, 37% 0, 44% 60%, 61% 20%, 68% 48%, 100% 36%, 69% 74%, 60% 49%, 43% 100%, 36% 33%, 27% 66%);
+    animation: library-rim-spark 2.4s linear infinite;
   }
 }
 
-@keyframes library-lesson-halo {
-  0%, 100% { opacity: 0.24; }
-  50% { opacity: 0.82; }
+@keyframes library-rim-spark {
+  0%, 16% { opacity: 0; transform: translateX(0); }
+  19% { opacity: 1; transform: translateX(4px); }
+  23% { opacity: 0.55; transform: translateX(9px) scaleY(-1); }
+  29%, 52% { opacity: 0; left: 12%; }
+  53% { opacity: 0; left: 66%; }
+  57% { opacity: 0.95; transform: translateX(-3px); }
+  65%, 100% { opacity: 0; left: 66%; transform: translateX(-12px); }
 }
 
 .library-page .library-lesson-card .lesson-type {

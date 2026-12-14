@@ -75,11 +75,10 @@ h3 {
   width: min(100%, 1120px);
 }
 
-.hero-art img {
+.hero-art > svg {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 76% top;
 }
 
 @media (min-width: 1121px) {
@@ -113,8 +112,22 @@ h3 {
 
 .hero-actions {
   display: flex;
+  max-width: 100%;
+  align-items: center;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+.hero-shop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px;
+  min-height: 44px;
+  color: var(--white);
+  font-weight: 650;
+  text-underline-offset: 4px;
 }
 
 .hero-motion {
@@ -306,8 +319,8 @@ h3 {
   color: var(--chalk);
 }
 
-.philosophy-list > p {
-  margin-bottom: 9px;
+.philosophy-list > h3 {
+  margin-bottom: 16px;
 }
 
 .check-list {
@@ -429,9 +442,7 @@ h3 {
   gap: 5px;
   max-width: 27rem;
   margin-top: 24px;
-  padding: 14px 16px;
-  border: 1px solid var(--dark-rule);
-  border-radius: 8px;
+  font-size: 1.125rem;
   font-style: normal;
 }
 
@@ -443,7 +454,7 @@ h3 {
 
 .contact-location-label, .contact-location-note {
   color: var(--chalk);
-  font-size: 0.875rem;
+  font-size: 1rem;
 }
 
 .site-footer {
@@ -490,10 +501,6 @@ h3 {
     margin: 0 12px 4px 0;
   }
 
-  .hero-art img {
-    object-position: 90% top;
-  }
-
   .hero::before {
     display: none;
   }
@@ -538,7 +545,8 @@ h3 {
 
 @media (max-width: 430px) {
   .hero-actions .button {
-    flex: 1 0 100%;
+    flex: 1 1 120px;
+    padding-inline: 12px;
   }
 }
 

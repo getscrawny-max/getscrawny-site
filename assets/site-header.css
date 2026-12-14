@@ -1,18 +1,28 @@
 :root {
+  --nav-height: 68px;
+  scroll-padding-top: calc(var(--nav-height) + 12px);
   --gutter: max(clamp(20px, 5vw, 72px), calc((100% - 1280px) / 2));
 }
 
 .main-site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  min-height: 68px;
+  min-height: var(--nav-height);
   gap: 12px;
   padding: 9px var(--gutter);
   border-bottom: 1px solid #ffffff26;
   background: #181a1c;
   color: #fff;
   font: 400 1rem/1.62 Inter, system-ui, sans-serif;
+}
+
+/* Clip horizontal overflow without creating a scroll container for the sticky header. */
+body.library-page {
+  overflow-x: clip;
 }
 
 .main-site-header > a {

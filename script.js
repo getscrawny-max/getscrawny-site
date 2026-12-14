@@ -4,6 +4,16 @@ const lessonSort = document.querySelector("[data-lesson-sort]");
 const lessonCount = document.querySelector("[data-lesson-count]");
 const lessonTopics = document.querySelector("[data-lesson-topics]");
 
+if (lessonMap) {
+  const coloredCards = lessonCards.filter(card => card.style.getPropertyValue("--lesson-rgb"));
+  const colors = coloredCards.map(card => card.style.getPropertyValue("--lesson-rgb"));
+  for (let i = colors.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [colors[i], colors[j]] = [colors[j], colors[i]];
+  }
+  coloredCards.forEach((card, i) => card.style.setProperty("--lesson-rgb", colors[i]));
+}
+
 const plantlyfeShell = document.querySelector("[data-plantlyfe-shell]");
 const plantlyfeFullscreen = document.querySelector("[data-plantlyfe-fullscreen]");
 const plantlyfeStage = document.querySelector("[data-plantlyfe-stage]");
