@@ -122,11 +122,17 @@ h3 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
   padding: 8px;
   min-height: 44px;
   color: var(--white);
   font-weight: 650;
+  text-decoration: none;
+}
+
+.hero-shop > span {
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
   text-underline-offset: 4px;
 }
 
@@ -204,6 +210,64 @@ h3 {
 
 .home-page > section:not(.hero) {
   padding: clamp(54px, 7.5vw, 90px) var(--gutter);
+}
+
+.home-page > section.founding-tee {
+  padding-block: 32px;
+  background: var(--chalk);
+  border-bottom: 1px solid var(--rule);
+}
+
+.founding-tee-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.founding-tee-inner img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 10px #2160df70) drop-shadow(0 0 20px #2160df36);
+}
+
+.founding-tee-copy h2 {
+  font-size: 3.25rem;
+  letter-spacing: 0;
+}
+
+.founding-tee-copy p {
+  margin: 8px 0 20px;
+  color: var(--quiet);
+}
+
+.founding-tee-copy .founding-tee-tagline {
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.founding-tee-copy .button:focus-visible {
+  outline-color: var(--ink);
+}
+
+@media (max-width: 600px) {
+  .founding-tee-inner {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .founding-tee-inner img {
+    max-width: 220px;
+  }
+
+  .founding-tee-copy h2 {
+    font-size: 2.5rem;
+  }
 }
 
 .education-panel {

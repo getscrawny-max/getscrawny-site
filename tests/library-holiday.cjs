@@ -70,16 +70,10 @@ assert.equal(still.running(), false);
 assert.equal(fixture({ observer: false }).running(), true);
 assert.equal(fixture({ heroPresent: false }).snow.children.length, 0);
 
-const html = fs.readFileSync(path.join(root, 'lessons.html'), 'utf8');
-assert.equal((html.match(/class="library-holiday-strand"/g) || []).length, 3);
-assert.equal((html.match(/<i><\/i>/g) || []).length, 21);
-assert.equal((html.match(/src="assets\/library-holiday.js\?v=2"/g) || []).length, 1);
-assert.equal((html.match(/vector-effect="non-scaling-stroke"/g) || []).length, 3);
-assert.ok(!html.includes('library-holiday-toggle'));
 const css = fs.readFileSync(path.join(root, 'assets/library-holiday.css'), 'utf8');
 assert.equal(new Set(Array.from(css.matchAll(/--bulb-color: (#[a-f0-9]+)/g), (match) => match[1])).size, 7);
 assert.ok(css.includes('nth-child(n + 25)'));
-for (const file of fs.readdirSync(root).filter((name) => name.endsWith('.html') && name !== 'lessons.html')) {
-  assert.ok(!fs.readFileSync(path.join(root, file), 'utf8').includes('library-holiday'), `Holiday effect leaked to ${file}`);
+for (const file of fs.readdirSync(root).filter((name) => name.endsWith('.html'))) {
+  assert.ok(!fs.readFileSync(path.join(root, file), 'utf8').includes('library-holiday'), `Seasonal effects are still enabled in ${file}`);
 }
-console.log('PASS: 48 flakes (24 on mobile), off-screen and hidden-tab suspension, reduced motion, observer fallback, 21 lights in 7 colors, constant-width wires, no pause button, and Library-only loading.');
+console.log('PASS: Holiday effects are disabled on site pages, and the saved effects still respect visibility and reduced motion.');

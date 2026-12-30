@@ -1,6 +1,6 @@
 .library-page {
   --library-charcoal: #181a1c;
-  --library-backdrop: #3c3d3f;
+  --library-backdrop: #141517;
   --library-on-backdrop: #eeebe4;
   --library-control: #c4c2ba;
   --library-paper: #d6d3ca;
@@ -16,7 +16,6 @@
   --library-youtube-border: #ab5750;
 }
 
-/* Match the homepage's neutral surfaces around the illustrated hero. */
 body.library-page,
 .library-page .lessons-page {
   background: var(--library-backdrop);
@@ -27,43 +26,44 @@ body.library-page,
   position: relative;
   isolation: isolate;
   background:
-    radial-gradient(ellipse at 34% 8%, #c3c4ad, transparent 50%),
-    linear-gradient(164deg, #879eae, #a0b1b8 64%, #b2b9a6) !important;
+    radial-gradient(ellipse at 20% 88%, #ffdf9b, transparent 58%),
+    linear-gradient(173deg, #53678d 0%, #9b8aa7 33%, #df9b9e 58%, #ffc58d 83%, #f5af7f 100%) !important;
 }
 
-/* The sunbeams sit behind the transparent illustration, below the holiday layers. */
-.library-page .library-image-hero::before {
+.library-fireworks {
   position: absolute;
-  z-index: -1;
-  inset: -8%;
-  content: "";
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  transform-origin: 34% 8%;
-  background: conic-gradient(
-    at 34% 8%,
-    transparent 92deg, #f5dfac70 108deg, transparent 124deg,
-    #f5dfac80 139deg, transparent 151deg,
-    #f5dfac88 168deg, transparent 181deg,
-    #f5dfac7d 196deg, transparent 211deg,
-    #f5dfac73 229deg, transparent 246deg
-  );
-  mask-image: radial-gradient(ellipse at 34% 8%, #000 18%, transparent 77%);
-  opacity: 0.68;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .library-page .library-image-hero::before {
-    animation: library-sunlight 11s ease-in-out infinite;
-  }
+.library-page .library-hero-image {
+  position: relative;
+  z-index: 1;
 }
 
-@keyframes library-sunlight {
-  0%, 100% { transform: rotate(-6deg); opacity: 0.58; }
-  50% { transform: rotate(7deg); opacity: 0.84; }
+.library-new-year-sign {
+  position: absolute;
+  z-index: 2;
+  right: 12%;
+  bottom: 10%;
+  width: 24%;
+  height: auto;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .library-fireworks { display: none; }
 }
 
 .library-page .lessons-page .lesson-web {
-  background: var(--library-backdrop) !important;
+  background:
+    radial-gradient(ellipse 80% 24% at 4% 6%, #37383b, transparent),
+    radial-gradient(ellipse 70% 24% at 98% 37%, #303135, transparent),
+    radial-gradient(ellipse 72% 25% at 8% 64%, #292a2c, transparent),
+    radial-gradient(ellipse 65% 24% at 96% 87%, #242528, transparent),
+    linear-gradient(180deg, #232427, #101113 46%, var(--library-backdrop)) !important;
   color: var(--library-on-backdrop) !important;
   box-shadow: none !important;
 }
@@ -93,9 +93,13 @@ body.library-page,
 }
 
 .library-page .site-footer {
-  background: var(--library-charcoal);
+  background: var(--library-backdrop);
   border-top: 0;
-  color: #e5e7eb;
+  color: #fff;
+}
+
+.library-page .site-footer p {
+  color: inherit;
 }
 
 .library-page .library-youtube-feature iframe {
